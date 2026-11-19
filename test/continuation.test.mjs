@@ -61,6 +61,22 @@ test('Codex subscription sends the original private request once on each support
   await f.engine.close();
 });
 
+test('bypassed streams are forwarded untouched and an inspected non-JSON body remains readable', async () => {
+  const engine = await createResponsesAuto();
+  try {
+    const input = new Request('https://chatgpt.com/backend-api/codex/responses', { method: 'POST', body: 'original' });
+    input.clone = () => assert.fail('The subscription body should not be cloned');
+    const fetchPrivate = engine.fetchFor(meta, async request => {
+      assert.equal(request, input);
+      return new Response(await request.text());
+    });
+    assert.equal(await (await fetchPrivate(input)).text(), 'original');
+    const stream = new Blob(['stream body']).stream();
+    const passthrough = engine.fetchFor(meta, async request => new Response(await request.text()));
+    assert.equal(await (await passthrough(url, { method: 'POST', body: stream, duplex: 'half' })).text(), 'stream body');
+  } finally { await engine.close(); }
+});
+
 test('full initial request, multi-image delta, tool round and zero probe calls', async () => {
   const f = await fixture((body, n) => json(response('r' + n, n === 2
     ? [{ type: 'function_call', call_id: 'call-1', name: 'read', arguments: '{"path":"example.txt"}' }] : undefined)));
