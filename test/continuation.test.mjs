@@ -45,6 +45,22 @@ async function fixture(handler, readback = value => value, options = {}) {
   return { engine, calls, reads, call, send };
 }
 
+test('Codex subscription sends the original private request once on each supported origin', async () => {
+  const f = await fixture((body, _attempt, request) =>
+    body.store && new URL(request.url).hostname !== 'gateway.example'
+      ? Response.json({ error: { message: 'Store must be set to false' } }, { status: 400 })
+      : sse(response('codex', undefined, { store: body.store })));
+  const body = { ...base(initial), stream: true, service_tier: 'ultrafast' };
+  for (const host of ['chatgpt.com', 'chat.openai.com']) {
+    await f.call(body, { ...meta, provider: 'codex' }, {}, `https://${host}/backend-api/codex/responses`);
+  }
+  assert.deepEqual(f.calls.map(call => call.body), [body, body]);
+  assert.equal(f.engine.inspect().requests, 0);
+  await f.call(body);
+  assert.equal(f.calls.at(-1).body.store, true);
+  await f.engine.close();
+});
+
 test('full initial request, multi-image delta, tool round and zero probe calls', async () => {
   const f = await fixture((body, n) => json(response('r' + n, n === 2
     ? [{ type: 'function_call', call_id: 'call-1', name: 'read', arguments: '{"path":"example.txt"}' }] : undefined)));
@@ -238,7 +254,7 @@ test('unsupported store is reverted; unrelated provider errors are not retried',
   await assert.rejects(h.call(base(initial)), /offline/); assert.equal(h.calls.length, 1);
 });
 
-test('Codex storage rejection falls back once with full history and is remembered', async () => {
+test('compatible endpoints requiring store:false fall back once and are remembered', async () => {
   for (const error of [
     { detail: 'Store must be set to false' },
     { error: { message: 'Store must be set to false' } },
@@ -248,7 +264,7 @@ test('Codex storage rejection falls back once with full history and is remembere
     for (const established of [false, true]) {
       const f = await fixture((body, n) => established && n === 1 ? json(response('r1')) : body.store
         ? Response.json(error, { status: 400 }) : sse(response('normal', undefined, { store: false })));
-      const scope = { ...meta, provider: 'codex' }, address = 'https://chatgpt.com/backend-api/codex/responses';
+      const scope = { ...meta, provider: 'codex' }, address = url;
       let history = initial;
       if (established) {
         const previous = await f.call({ ...base(initial), instructions: 'Keep the full context' }, scope, {}, address);
