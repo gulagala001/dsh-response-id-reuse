@@ -39,7 +39,7 @@ async function fixture(handler, readback = value => value, options = {}) {
   };
   const engine = await createResponsesAuto({ fetchImpl: send, ...options });
   const call = async (body, scope = meta, headers = {}, address = url) => {
-    const result = await engine.fetchFor(scope)(address, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer fixture-a', ...headers }, body: JSON.stringify(body) });
+    const result = await engine.fetchFor({ piResponsesURL: address, ...scope })(address, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer fixture-a', ...headers }, body: JSON.stringify(body) });
     return result.headers.get('content-type')?.includes('text/event-stream') ? result.text() : result.json();
   };
   return { engine, calls, reads, call, send };
@@ -383,7 +383,7 @@ test('cold resume and changed image history use stored representation without de
   const encrypted = { id: 'opaque', type: 'reasoning', summary: [], encrypted_content: 'signed-state' };
   const input = [user('Image offloaded; original reference retained'), thought, unknown, encrypted, assistant('OK'), user('Continue')];
   const body = base(input), before = structuredClone(body);
-  await (await fresh.fetchFor(nativeScope)(url, { method: 'POST', headers: { authorization: 'Bearer fixture-a', 'content-length': String(Buffer.byteLength(JSON.stringify(body))) }, body: JSON.stringify(body) })).text();
+  await (await fresh.fetchFor({ ...nativeScope, piResponsesURL: url })(url, { method: 'POST', headers: { authorization: 'Bearer fixture-a', 'content-length': String(Buffer.byteLength(JSON.stringify(body))) }, body: JSON.stringify(body) })).text();
   assert.deepEqual(f.calls.at(-1).body.input, input.filter(item => item !== thought));
   assert.equal(f.calls.at(-1).headers.get('content-length'), null);
   assert.deepEqual(body, before);
@@ -482,7 +482,7 @@ test('cancellation after a continuation failure does not start a full replay', a
     controller.abort(); return Response.json({}, { status: 500 });
   });
   const first = await f.call(base(initial));
-  await assert.rejects(f.engine.fetchFor(meta)(url, { method: 'POST', signal: controller.signal,
+  await assert.rejects(f.engine.fetchFor({ ...meta, piResponsesURL: url })(url, { method: 'POST', signal: controller.signal,
     headers: { 'content-type': 'application/json', authorization: 'Bearer fixture-a' },
     body: JSON.stringify(base([...initial, ...first.output, user('Next')])) }), { name: 'AbortError' });
   assert.equal(f.calls.length, 2);
@@ -566,6 +566,8 @@ test('actual Cordis middleware: shared owners, request scoping and uninstall res
   const invoke = async (input, sessionId = 'native') => {
     let result;
     const next = async function* () {
+      const headers = new Headers();
+      ctx.waterfall('llm-pi-ai/request-headers', { provider: 'fixture', model, sessionId, baseURL: 'https://gateway.example/v1' }, headers, () => headers);
       const r = await globalThis.fetch(url, { method: 'POST', headers: { authorization: 'Bearer fixture-a' }, body: JSON.stringify(base(input)) });
       result = await r.json(); yield { type: 'finish', reason: { kind: 'stop' } };
     };
@@ -613,4 +615,14 @@ test('inconclusive readbacks cannot extend an unsupported verdict', async () => 
   for(let i=0;i<3;i++) {time+=61000;await f.call(base(initial),scope);}
   assert.equal(f.engine.inspect().capabilities[0].expiresAt,before.expiresAt);
   time+=61000;await f.call(base(initial),scope);assert.equal(f.calls.at(-1).body.store,true);
+});
+
+test('caller storage veto, explicit wire veto and another pi route remain private', async () => {
+  const f = await fixture();
+  const body = base(initial);
+  for (const scope of [{ storageForbidden: true }, { piResponsesURL: undefined }, { piResponsesURL: url + '/other' }]) {
+    await f.call(body, { ...meta, ...scope });
+    assert.deepEqual(f.calls.at(-1).body, body);
+  }
+  assert.equal(f.engine.inspect().requests, 0);
 });
