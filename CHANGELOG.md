@@ -1,3 +1,29 @@
+# Response ID Reuse 0.1.13 · DSH 0.3.0-rc.1
+
+[中文](#zh-0113) · [English](#en-0113)
+
+<a id="zh-0113"></a>
+
+## 中文
+
+- 复用已确认的请求前缀，改进中断后的续接处理。
+- 适配 DSH 0.3.0 RC1。旧版 0.2.2 请使用对应的历史发行包。
+
+<a id="en-0113"></a>
+
+## English
+
+- Reused confirmed request prefixes and improved continuation after interruption.
+- Targets DSH 0.3.0 RC1. For DSH 0.2.2, use the corresponding earlier release.
+
+## 安装 / Installation
+
+DSH **0.3.0-rc.1** · Node.js **^24.22.3 || >=26.13.1**
+
+[固定安装包 / Install package](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/gulagala001-dsh-response-id-reuse-0.1.13-dsh.0.3.0-rc.1.tgz) · [SHA256SUMS](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/SHA256SUMS)
+
+---
+
 # Response ID Reuse 0.1.12 · DSH 0.2.2-rc.3
 
 [中文](#zh-0112) · [English](#en-0112)

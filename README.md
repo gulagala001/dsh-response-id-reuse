@@ -2,7 +2,7 @@
 
 <h1 align="center">DSH Response ID Reuse</h1>
 
-> **本地开发版支持 DSH 0.3.0 Alpha 1。** 下方发布链接和版本要求对应此前的公开版本。
+> **[DSH 0.3.0 RC1 · 0.1.13](https://github.com/gulagala001/dsh-response-id-reuse/releases/latest)** · 请下载 RC1 的 .tgz 包。下方旧版安装链接供 DSH 0.2.2 使用。
 
 <p align="center"><strong>续聊时不再每次重传整段历史，只发新内容和上一条回复的 ID。</strong><br>DeepSeek Harness 插件</p>
 
