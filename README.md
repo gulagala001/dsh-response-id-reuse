@@ -2,31 +2,31 @@
 
 <h1 align="center">DSH Response ID Reuse</h1>
 
-> **[DSH 0.3.0 RC1 · 0.1.13](https://github.com/gulagala001/dsh-response-id-reuse/releases/latest)** · 请下载 RC1 的 .tgz 包。下方旧版安装链接供 DSH 0.2.2 使用。
+> **[DSH 0.3.0 RC1 · 0.1.13](https://github.com/gulagala001/dsh-response-id-reuse/releases/latest)** · 旧版 DSH 请使用[历史发行包](https://github.com/gulagala001/dsh-response-id-reuse/releases)。
 
 <p align="center"><strong>续聊时不再每次重传整段历史，只发新内容和上一条回复的 ID。</strong><br>DeepSeek Harness 插件</p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README_EN.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases/tag/v0.1.12-dsh.0.2.2-rc.3"><img alt="DSH Response ID Reuse 0.1.12" src="https://img.shields.io/badge/release-0.1.12-0969da?style=flat-square"></a>
+  <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases/tag/v0.1.13-dsh.0.3.0-rc.1"><img alt="DSH Response ID Reuse 0.1.13" src="https://img.shields.io/badge/release-0.1.13-0969da?style=flat-square"></a>
   <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases"><img alt="GitHub 下载量" src="https://img.shields.io/github/downloads/gulagala001/dsh-response-id-reuse/total?style=flat-square&amp;label=GitHub%20downloads&amp;color=0969da"></a>
-  <a href="#readme-install"><img alt="DSH 0.2.2-rc.3" src="https://img.shields.io/badge/DSH-0.2.2--rc.3-0969da?style=flat-square"></a>
+  <a href="#readme-install"><img alt="DSH 0.3.0-rc.1" src="https://img.shields.io/badge/DSH-0.3.0--rc.1-0969da?style=flat-square"></a>
 </p>
 
 <a name="readme-install"></a>
 
 ## 安装
 
-**需要：** DSH **0.2.2-rc.3**，Node.js **24.9.0+**。
+**需要：** DSH **0.3.0-rc.1**，Node.js **24.22.3 (24.x) / ≥26.13.1**。
 
 在 DSH 里打开 **插件 → ＋ 添加插件**，粘贴：
 
 ```text
-https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.12-dsh.0.2.2-rc.3/gulagala001-dsh-response-id-reuse-0.1.12-dsh.0.2.2-rc.3.tgz
+https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/gulagala001-dsh-response-id-reuse-0.1.13-dsh.0.3.0-rc.1.tgz
 ```
 
-校验文件：[SHA256SUMS](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.12-dsh.0.2.2-rc.3/SHA256SUMS)。装好后自动生效，没有设置项。想恢复原来的行为，在插件页停用或卸载即可。
+校验文件：[SHA256SUMS](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/SHA256SUMS)。装好后自动生效，没有设置项。想恢复原来的行为，在插件页停用或卸载即可。
 
 ## 它做什么
 

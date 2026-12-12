@@ -2,31 +2,31 @@
 
 <h1 align="center">DSH Response ID Reuse</h1>
 
-> **[DSH 0.3.0 RC1 · 0.1.13](https://github.com/gulagala001/dsh-response-id-reuse/releases/latest)** · Use the RC1 .tgz asset. The installation links below are for DSH 0.2.2.
+> **[DSH 0.3.0 RC1 · 0.1.13](https://github.com/gulagala001/dsh-response-id-reuse/releases/latest)** · For earlier DSH versions, use a [matching release](https://github.com/gulagala001/dsh-response-id-reuse/releases).
 
 <p align="center"><strong>Stop resending the whole history on every turn. Send only what is new, plus the previous response ID.</strong><br>A DeepSeek Harness plugin</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases/tag/v0.1.12-dsh.0.2.2-rc.3"><img alt="DSH Response ID Reuse 0.1.12" src="https://img.shields.io/badge/release-0.1.12-0969da?style=flat-square"></a>
+  <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases/tag/v0.1.13-dsh.0.3.0-rc.1"><img alt="DSH Response ID Reuse 0.1.13" src="https://img.shields.io/badge/release-0.1.13-0969da?style=flat-square"></a>
   <a href="https://github.com/gulagala001/dsh-response-id-reuse/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/gulagala001/dsh-response-id-reuse/total?style=flat-square&amp;label=GitHub%20downloads&amp;color=0969da"></a>
-  <a href="#readme-install"><img alt="DSH 0.2.2-rc.3" src="https://img.shields.io/badge/DSH-0.2.2--rc.3-0969da?style=flat-square"></a>
+  <a href="#readme-install"><img alt="DSH 0.3.0-rc.1" src="https://img.shields.io/badge/DSH-0.3.0--rc.1-0969da?style=flat-square"></a>
 </p>
 
 <a name="readme-install"></a>
 
 ## Install
 
-**Requires:** DSH **0.2.2-rc.3** and Node.js **24.9.0+**.
+**Requires:** DSH **0.3.0-rc.1** and Node.js **24.22.3 (24.x) / ≥26.13.1**.
 
 In DSH, open **Plugins → Add plugin** and paste:
 
 ```text
-https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.12-dsh.0.2.2-rc.3/gulagala001-dsh-response-id-reuse-0.1.12-dsh.0.2.2-rc.3.tgz
+https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/gulagala001-dsh-response-id-reuse-0.1.13-dsh.0.3.0-rc.1.tgz
 ```
 
-Checksums: [SHA256SUMS](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.12-dsh.0.2.2-rc.3/SHA256SUMS). It works as soon as it is installed and has no settings. To go back to the original behavior, disable or remove it on the Plugins page.
+Checksums: [SHA256SUMS](https://github.com/gulagala001/dsh-response-id-reuse/releases/download/v0.1.13-dsh.0.3.0-rc.1/SHA256SUMS). It works as soon as it is installed and has no settings. To go back to the original behavior, disable or remove it on the Plugins page.
 
 ## What it does
 
