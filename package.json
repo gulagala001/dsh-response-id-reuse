@@ -1,6 +1,6 @@
 {
   "name": "@gulagala001/dsh-response-id-reuse",
-  "version": "0.1.13-dsh.0.2.2-rc.3",
+  "version": "0.1.13-dsh.0.3.0-rc.1",
   "description": "Continue Responses API conversations in DeepSeek Harness by sending only new content and the previous response ID. No UI, no probe requests.",
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=24.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": "*"
   },
   "dsh": {
@@ -38,8 +38,8 @@
     "prepack": "npm run check && npm run docs:check && npm run check:public"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0 || 4.2.0-alpha.4",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.3 || 0.3.0-alpha.1"
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.1.0",
